@@ -11,6 +11,8 @@ github.com/RonaldPhilipsen/omada v0.3.0 h1:3cb2J4ZLIfcbypW5POUq3IQbGEPiroQ0yCmtP
 github.com/RonaldPhilipsen/omada v0.3.0/go.mod h1:PmUyMpvdHgBtloNCrV0EtqRTT/AxIrVbGjydIKrZ6NM=
 github.com/RonaldPhilipsen/omada v0.3.1 h1:YKxTHHhDm4fU82/QZkzwOzwA8U1OzJkxB43bJcdzHlI=
 github.com/RonaldPhilipsen/omada v0.3.1/go.mod h1:kRahbaYEKZPa7ceTw132SlCg3mioBf2HDKc4u76lfY0=
+github.com/RonaldPhilipsen/omada v0.4.0 h1:XFLM3FZMAbV9kTjiYxSIRvhJ9Zh4/7EAXOBTi3jDQyY=
+github.com/RonaldPhilipsen/omada v0.4.0/go.mod h1:kRahbaYEKZPa7ceTw132SlCg3mioBf2HDKc4u76lfY0=
 github.com/alecthomas/kingpin/v2 v2.4.0 h1:f48lwail6p8zpO1bC4TxtqACaGqHYA22qkHjHpqDjYY=
 github.com/alecthomas/kingpin/v2 v2.4.0/go.mod h1:0gyi0zQnjuFk8xrkNKamJoyUo382HRL7ATRpFZCw6tE=
 github.com/alecthomas/units v0.0.0-20240927000941-0f3dac36c52b h1:mimo19zliBX/vSQ6PWWSL9lK8qwHozUj03+zLoEB8O0=
