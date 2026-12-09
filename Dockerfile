@@ -2,7 +2,7 @@
 
 # Build the webhook provider binary from source. golang:1.27 because
 # sigs.k8s.io/external-dns v0.23.0 requires go >= 1.27.
-FROM golang:1.27@sha256:45a63811b083527861ca094c776af896eba8e071db662f16be72e4b0d5aa4c40 AS build
+FROM golang:1.27@sha256:a9a48511c94092783cd3f8021dc1588e1a8c38c7a1a1365dc14014785c9da7bc AS build
 ARG VERSION=devel
 ARG GIT_SHA=unknown
 WORKDIR /src
