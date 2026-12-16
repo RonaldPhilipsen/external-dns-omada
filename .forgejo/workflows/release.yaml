@@ -1,3 +1,5 @@
+# Forgejo runs this workflow. The push mirror of the repository copies the
+# branches and the tags to GitHub, where GitHub Actions is off.
 name: Release
 
 on:
@@ -5,12 +7,12 @@ on:
     branches:
       - main
 
-permissions: {}
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   version:
-    permissions:
-      contents: read
     runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.semVersie.outputs.tag }}
@@ -27,15 +29,44 @@ jobs:
         id: semVersie
         uses: RonaldPhilipsen/semVersie@d9fb879058f41166c1b18f7974eaed5620dd596b # v2.3.6
 
+  image:
+    if: ${{ needs.version.outputs.release == 'true' || needs.version.outputs.prerelease == 'true' }}
+    needs:
+      - version
+    runs-on: docker
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Log in to the Container registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ronaldphilipsen
+          password: ${{ secrets.GHCR_TOKEN }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          push: true
+          tags: ghcr.io/ronaldphilipsen/external-dns-omada:${{ needs.version.outputs.tag }}
+          build-args: |
+            VERSION=${{ needs.version.outputs.tag }}
+            GIT_SHA=${{ github.sha }}
+
   release:
     if: ${{ needs.version.outputs.release == 'true' || needs.version.outputs.prerelease == 'true' }}
     needs:
       - version
+      - image
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    environment: ${{ needs.version.outputs.prerelease == 'true' && 'dev' || 'prod' }}
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -61,24 +92,11 @@ jobs:
             -ldflags="-s -w -extldflags '-static' -X 'main.BuildVersion=$VERSION' -X 'main.BuildCommitSha=$GIT_SHA'" \
             -o dist/external-dns-omada
 
-      - name: Tag Release
+      - name: Create the release
         env:
+          TOKEN: ${{ github.token }}
+          GH_RELEASE_TOKEN: ${{ secrets.GH_RELEASE_TOKEN }}
           TAG: ${{ needs.version.outputs.tag }}
-          GITHUB_TOKEN: ${{ secrets.TAG_PUSH_PAT }}
-        run: |
-          git tag "$TAG"
-          git remote set-url origin https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}
-          git push origin "$TAG"
-
-      - name: Create Release
-        env:
-          GH_TOKEN: ${{ secrets.TAG_PUSH_PAT }}
-          TAG: ${{ needs.version.outputs.tag }}
-          RELEASE_NOTES: ${{ needs.version.outputs.release_notes }}
+          NOTES: ${{ needs.version.outputs.release_notes }}
           PRERELEASE: ${{ needs.version.outputs.prerelease }}
-        run: |
-          if [ "$PRERELEASE" = 'true' ]; then
-            gh release create "$TAG" --title "$TAG" --notes "$RELEASE_NOTES" --prerelease dist/external-dns-omada
-          else
-            gh release create "$TAG" --title "$TAG" --notes "$RELEASE_NOTES" dist/external-dns-omada
-          fi
+        run: .forgejo/release.sh dist/external-dns-omada
