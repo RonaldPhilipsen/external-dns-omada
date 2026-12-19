@@ -166,6 +166,16 @@ go build -o external-dns-omada .
 `VERSION` and the commit SHA are stamped into the binary via `-ldflags` at
 image build time (see `Dockerfile` and the release workflow).
 
+## Verifying the image
+
+Releases are signed with cosign, and the SLSA provenance and SBOM are attested.
+The entries are in the public Sigstore log. Check them with `cosign.pub` from this repository:
+
+```sh
+cosign verify --key cosign.pub ghcr.io/ronaldphilipsen/external-dns-omada:<tag>
+cosign verify-attestation --key cosign.pub --type slsaprovenance1 ghcr.io/ronaldphilipsen/external-dns-omada:<tag>
+```
+
 ## Developing
 
 ```sh
