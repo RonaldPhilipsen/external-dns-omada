@@ -15,6 +15,8 @@ github.com/RonaldPhilipsen/omada v0.4.0 h1:XFLM3FZMAbV9kTjiYxSIRvhJ9Zh4/7EAXOBTi
 github.com/RonaldPhilipsen/omada v0.4.0/go.mod h1:kRahbaYEKZPa7ceTw132SlCg3mioBf2HDKc4u76lfY0=
 github.com/RonaldPhilipsen/omada v0.4.1 h1:Rt/89s07TOytRVAqvr+s2TFAONNYAND5+e5hBEzt9Xk=
 github.com/RonaldPhilipsen/omada v0.4.1/go.mod h1:cJof6ChxTGN/4z/u7sVM94CYHqUICrwgKHVMNfAJC1k=
+github.com/RonaldPhilipsen/omada v0.4.2 h1:nGZYjCAPoFrX9pxC4FUWLuBjV77bjEsT+pycRx7QbiM=
+github.com/RonaldPhilipsen/omada v0.4.2/go.mod h1:QkdcryGyUTe5Pe00Mx9STwu0KhwMMuovOlsBg1LKQBg=
 github.com/alecthomas/kingpin/v2 v2.4.0 h1:f48lwail6p8zpO1bC4TxtqACaGqHYA22qkHjHpqDjYY=
 github.com/alecthomas/kingpin/v2 v2.4.0/go.mod h1:0gyi0zQnjuFk8xrkNKamJoyUo382HRL7ATRpFZCw6tE=
 github.com/alecthomas/units v0.0.0-20240927000941-0f3dac36c52b h1:mimo19zliBX/vSQ6PWWSL9lK8qwHozUj03+zLoEB8O0=
@@ -127,6 +129,8 @@ github.com/oapi-codegen/runtime v1.9.1 h1:77xKS3fIvTBRSCivMyY79002dqH1SMCunGjm/v
 github.com/oapi-codegen/runtime v1.9.1/go.mod h1:jDd+iW9sT//NMDhIne8laRtI2Zq+z1QmUNidsql+M64=
 github.com/oapi-codegen/runtime v1.10.0 h1:eEnOPCx217y3h1iTOvjHrTuDASQ3pf3yI7JsExO1fug=
 github.com/oapi-codegen/runtime v1.10.0/go.mod h1:jDd+iW9sT//NMDhIne8laRtI2Zq+z1QmUNidsql+M64=
+github.com/oapi-codegen/runtime v1.10.1 h1:MLUzwzBsSmF4toF5ovYZF6YFyWp5LSvrxV4+vy9lY+8=
+github.com/oapi-codegen/runtime v1.10.1/go.mod h1:jDd+iW9sT//NMDhIne8laRtI2Zq+z1QmUNidsql+M64=
 github.com/onsi/ginkgo/v2 v2.27.4 h1:fcEcQW/A++6aZAZQNUmNjvA9PSOzefMJBerHJ4t8v8Y=
 github.com/onsi/ginkgo/v2 v2.27.4/go.mod h1:ArE1D/XhNXBXCBkKOLkbsb2c81dQHCRcF5zwn/ykDRo=
 github.com/onsi/gomega v1.39.0 h1:y2ROC3hKFmQZJNFeGAMeHZKkjBL65mIZcvrLQBF9k6Q=
